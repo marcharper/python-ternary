@@ -156,3 +156,24 @@ def scatter(points, ax=None, permutation=None, colorbar=False, colormap=None,
                           cbarlabel=cbarlabel)
 
     return ax
+
+def fill(points, ax=None, **kwargs):
+    """
+    Analogous to maplotlib.fill. Minimum of three tuples to plot a polygon
+
+    Parameters
+    ----------
+    points: List of 3-tuples
+        The list of tuples to be plotted as a connected curve.
+    ax: Matplotlib AxesSubplot, None
+        The subplot to draw on.
+    kwargs:
+        Any kwargs to pass through to matplotlib.
+    """
+    # if not ax:
+    #     fig, ax = plt.subplots()
+    # x = points[:, 0]
+    # y = points[:, 1]
+    xs, ys = project_sequence(points)
+    ax.fill(xs, ys, **kwargs)
+    return ax
