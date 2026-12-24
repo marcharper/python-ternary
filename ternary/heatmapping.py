@@ -416,5 +416,5 @@ def background_color(ax, color, scale, zorder=-1000, alpha=None):
     vertices = [(scale, 0, 0), (0, scale, 0), (0, 0, scale)]
     vertices = map(project_point, vertices)
     xs, ys = unzip(vertices)
-    poly = ax.fill(xs, ys, facecolor=color, edgecolor=color, zorder=zorder, alpha=alpha)
+    poly = ax.fill(xs, ys, color=color, zorder=zorder, alpha=alpha)
     return poly
