@@ -128,6 +128,12 @@ class TernaryAxesSubplot(object):
         ax = self.get_axes()
         ax.set_title(title, **kwargs)
 
+    def _set_label(self, labels, key, label, position, rotation, kwargs):
+        labels[key] = (label, position, rotation, kwargs)
+        # A draw_event arrives after rendering: the first frame needs the
+        # artists already on the axes, even when using matplotlib directly.
+        self._redraw_labels()
+
     def left_axis_label(self, label, position=None,  rotation=60, offset=0.08,
                         **kwargs):
         """
@@ -149,7 +155,7 @@ class TernaryAxesSubplot(object):
 
         if not position:
             position = (-offset, 3./5, 2./5)
-        self._labels["left"] = (label, position, rotation, kwargs)
+        self._set_label(self._labels, "left", label, position, rotation, kwargs)
 
     def right_axis_label(self, label, position=None, rotation=-60, offset=0.08,
                          **kwargs):
@@ -173,7 +179,7 @@ class TernaryAxesSubplot(object):
 
         if not position:
             position = (2. / 5 + offset, 3. / 5, 0)
-        self._labels["right"] = (label, position, rotation, kwargs)
+        self._set_label(self._labels, "right", label, position, rotation, kwargs)
 
     def bottom_axis_label(self, label, position=None, rotation=0, offset=0.02,
                           **kwargs):
@@ -196,7 +202,7 @@ class TernaryAxesSubplot(object):
 
         if not position:
             position = (0.5, -offset / 2., 0.5)
-        self._labels["bottom"] = (label, position, rotation, kwargs)
+        self._set_label(self._labels, "bottom", label, position, rotation, kwargs)
 
     def right_corner_label(self, label, position=None, rotation=0, offset=0.08,
                            **kwargs):
@@ -219,7 +225,7 @@ class TernaryAxesSubplot(object):
 
         if not position:
             position = (1, offset / 2, 0)
-        self._corner_labels["right"] = (label, position, rotation, kwargs)
+        self._set_label(self._corner_labels, "right", label, position, rotation, kwargs)
 
     def left_corner_label(self, label, position=None, rotation=0, offset=0.08,
                           **kwargs):
@@ -242,7 +248,7 @@ class TernaryAxesSubplot(object):
 
         if not position:
             position = (-offset / 2, offset / 2, 0)
-        self._corner_labels["left"] = (label, position, rotation, kwargs)
+        self._set_label(self._corner_labels, "left", label, position, rotation, kwargs)
 
     def top_corner_label(self, label, position=None, rotation=0, offset=0.2,
                          **kwargs):
@@ -265,7 +271,7 @@ class TernaryAxesSubplot(object):
 
         if not position:
             position = (-offset / 2, 1 + offset, 0)
-        self._corner_labels["top"] = (label, position, rotation, kwargs)
+        self._set_label(self._corner_labels, "top", label, position, rotation, kwargs)
 
     def annotate(self, text, position, **kwargs):
         ax = self.get_axes()
